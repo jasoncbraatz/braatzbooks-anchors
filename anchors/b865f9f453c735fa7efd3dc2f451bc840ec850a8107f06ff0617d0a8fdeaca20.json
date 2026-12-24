@@ -1,0 +1,15 @@
+{
+ "a_raw": "dee437aafda167bd7619f16815e3392672e6a008227ea3959ebc131c3af7f8c0",
+ "at": "2026-12-24T16:44:46Z",
+ "env": "dev",
+ "head_fp": "1b18a1ba78fdc6235a877ef0503251a83487a7e32711ca1ba6791edcaf2b4d1a",
+ "migration": "227_fingerprint_chain",
+ "n": {
+  "a_raw": 4,
+  "r_ops": 3,
+  "rules": 2
+ },
+ "r_ops": "1f93168f8a81b28ad1e424e3de78c20d6a96b7eb5ee4dafed64eab577069affd",
+ "rules": "ed20bcf9608192394122576c6aca101ed93278586cb012276c7549a8a3c94b3a",
+ "sha": "8836c15c9e1fb18264a69c172d503d40098725e8"
+}
