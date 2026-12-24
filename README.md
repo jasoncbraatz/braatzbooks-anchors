@@ -1,17 +1,43 @@
 # BraatzBooks tamper-evidence anchors
 
-The latest fingerprint of each BraatzBooks vault's books, committed here on a schedule so the history cannot be quietly rewritten
-(this branch refuses force-push and deletion). Digests only: a file is named by sha256(tenant id) and carries the fingerprint heads,
-row counts, a UTC time and the serving sha. No tenant id, no amount, no description ever appears here.
+Every entry under `dev/` is test data from a development system. The books behind it are synthetic test vaults, not a customer's.
 
-THE CHAIN: fp_i = sha256( fp_{i-1} || canon(row_i) ), GENESIS = 64 zeros, one chain per table (r_ops the decision log, a_raw the raw
-bank lines, rules the rulebook) in the table's own append order; the vault head = sha256( fp_r_ops || fp_a_raw || fp_rules ).
+## What is here
 
-TO CHECK IT (anyone, stdlib Python only): `v3/ops/tamperevident/verify_chain.py` in https://github.com/jasoncbraatz/braatzio-plan,
-fed the vault's export (`ledger.fingerprint_export(<table>)`) and the anchor file here:
+One root per run. Each run of the anchor job adds one file:
 
-    verify_chain.py vault --r_ops r_ops.tsv --a_raw a_raw.tsv --rules rules.tsv --anchor anchors/<sha256(tenant)>.json
+    dev/<run time>.json = {"alg": "anchor-merkle-v1", "at": "<UTC run time>", "env": "dev", "root": "<64 hex>"}
 
-It recomputes every fingerprint from the export alone and names the first breaking index if a row was edited, deleted or reordered.
+That is all that leaves the system. No customer name, no amount, no description, no count of books, and nothing that names
+or counts a set of books. This branch refuses force-push and deletion, so a root, once here, stays here.
 
-Layout: `anchors/<sha256(tenant_id)>.json` = {head_fp, r_ops, a_raw, rules, n: {r_ops, a_raw, rules}, at, sha, env}.
+## What a root is
+
+Each set of books keeps a fingerprint chain over its append-only records (the decision log, the raw bank lines and the
+rulebook): each record's fingerprint is `sha256(previous fingerprint || the record)`. The latest fingerprint of a set of books is
+its head. A run takes every head, mixes each with a fresh random value kept on our side, sorts them and folds them into one Merkle
+root (`0x00` before a leaf, `0x01` before a node, an odd node carried up). The root is what you see here.
+
+## What a root proves
+
+Hold a root from here and an export of one set of books, plus the proof path we keep for it, and you can check that those books,
+exactly as exported, are the books we had at that run time. Change one old record and the head changes, so the root changes, so
+the check fails. Because the root was published here at that time, we cannot quietly swap in a different history later.
+
+## What a root does NOT prove
+
+- It does not prove the books are right. It proves they were not changed after the fact.
+- It does not prove what was in the books before the first run, or that every record that should exist was recorded.
+- It does not tell you which books, or how many, are behind it: on its own a root is 32 bytes and nothing else.
+- Entries under `dev/` prove nothing about any customer. They are test data from a development system.
+
+## To check one set of books
+
+The checker is `v3/ops/tamperevident/anchor_root.py check` and the chain verifier is `v3/ops/tamperevident/verify_chain.py`
+in https://github.com/jasoncbraatz/braatzio-plan. Both are standard-library Python. The proof path for a set of books comes
+from us, alongside its export.
+
+## History
+
+The first commits here held one file per synthetic test vault under `anchors/`. Those files were removed from the tree when we
+moved to one root per run, and git history keeps them.
