@@ -1,0 +1,6 @@
+{
+ "alg": "anchor-merkle-v1",
+ "at": "2026-12-24T21:23:00Z",
+ "env": "dev",
+ "root": "fb1f287709c446a14cd1c3d312dd1675d08896720f111fdf15aac190ac1e4196"
+}
