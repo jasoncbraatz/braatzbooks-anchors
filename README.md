@@ -33,9 +33,9 @@ the check fails. Because the root was published here at that time, we cannot qui
 
 ## To check one set of books
 
-The checker is `v3/ops/tamperevident/anchor_root.py check` and the chain verifier is `v3/ops/tamperevident/verify_chain.py`
-in https://github.com/jasoncbraatz/braatzio-plan. Both are standard-library Python. The proof path for a set of books comes
-from us, alongside its export.
+The check is done by us, on request. We keep the checker and the chain verifier (both standard-library Python) and the proof
+path for each set of books. Ask, and we run the check against a root published here and send you the result with the export it
+was run on. We can publish the checker itself at any time; a root here does not depend on it staying private.
 
 ## History
 
